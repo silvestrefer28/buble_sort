@@ -5,33 +5,7 @@ import java.util.Scanner;
 
 public class bubble_sort {
 
-    // Método Bubble Sort (se agrega en el commit 2)
-
-    public static void main(String[] args) {
-        try {
-            // Leer números del archivo
-            File file = new File("numeros.txt");
-            Scanner sc = new Scanner(file);
-            ArrayList<Integer> lista = new ArrayList<>();
-
-            while (sc.hasNextInt()) {
-                lista.add(sc.nextInt());
-            }
-            sc.close();
-
-            // Convertir a arreglo
-            int[] arr = new int[lista.size()];
-            for (int i = 0; i < lista.size(); i++) {
-                arr[i] = lista.get(i);
-            }
-
-            // Aquí se llamará BubbleSort después (commit 2)
-
-            // Aquí se guardará en salida.txt (commit 3)
-
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
-                // Método Bubble Sort
+    // Método Bubble Sort
     public static void bubbleSort(int[] arr) {
         int n = arr.length;
         boolean cambio;
@@ -52,6 +26,38 @@ public class bubble_sort {
         }
     }
 
+    public static void main(String[] args) {
+        try {
+            // Leer números del archivo
+            File file = new File("numeros.txt");
+            Scanner sc = new Scanner(file);
+            ArrayList<Integer> lista = new ArrayList<>();
+
+            while (sc.hasNextInt()) {
+                lista.add(sc.nextInt());
+            }
+            sc.close();
+
+            // Convertir a arreglo
+            int[] arr = new int[lista.size()];
+            for (int i = 0; i < lista.size(); i++) {
+                arr[i] = lista.get(i);
+            }
+
+            // Ordenar con BubbleSort
+            bubbleSort(arr);
+
+            // Guardar en salida.txt
+            FileWriter fw = new FileWriter("salida.txt");
+            for (int num : arr) {
+                fw.write(num + "\n");
+            }
+            fw.close();
+
+            System.out.println("Ordenamiento completado. Revisa salida.txt.");
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
